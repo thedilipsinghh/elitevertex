@@ -5,7 +5,7 @@ import { BRAND_NAME, buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo"
 export const metadata: Metadata = buildPageMetadata({
   title: `Privacy Policy | ${BRAND_NAME}`,
   description:
-    "Learn how Elite Vertex Mairwa handles and protects student enquiry and admissions records in Mairwa, Siwan, Bihar.",
+    "Learn how EliteVertex handles and protects student enquiry, counselling, and admissions records in Mairwa, Siwan, Bihar.",
   path: "/privacy",
 });
 

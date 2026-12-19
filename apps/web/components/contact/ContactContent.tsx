@@ -32,16 +32,16 @@ export function ContactContent({ mode = "contact" }: { mode?: "contact" | "couns
   const workingHours = siteSettings.workingHours || "Mon - Sat: 8:30 AM - 8:00 PM\nSunday: Appointments Only";
   const googleMapsUrl = siteSettings.googleMapsUrl || "https://maps.google.com/?q=Elite+Vertex+Mairwa+Siwan+Bihar";
 
-  const contactTagline = isCounselling ? "BOOK COUNSELLING" : siteSettings.contactTagline || "CONTACT ELITE VERTEX MAIRWA";
+  const contactTagline = isCounselling ? "BOOK COUNSELLING" : siteSettings.contactTagline || "CONTACT ELITEVERTEX • MAIRWA, SIWAN";
   const contactTitle = isCounselling
-    ? "Book Free English Counselling in Mairwa"
+    ? "Book Free Counselling at EliteVertex"
     : siteSettings.contactTitle || "We're Here to Help You Start Your Learning Journey";
   const contactSubtitle = isCounselling
-    ? "Meet our English instructors at Elite Vertex Mairwa (Ghuthani More) or request a call back to find the right Spoken English or English Grammar batch."
-    : siteSettings.contactSubtitle || "Have questions about English classes in Mairwa or Siwan? Reach out to Elite Vertex Mairwa for batch details, admissions guidance, and classroom timings.";
+    ? "Meet our mentors at EliteVertex in Mairwa (Ghuthani More) or Siwan, or request a call back to find the right course for your goals."
+    : siteSettings.contactSubtitle || "Have questions about professional courses in Mairwa or Siwan? Reach out to EliteVertex for batch details, admissions guidance, and classroom timings.";
 
-  const callToActionTitle = siteSettings.callToActionTitle || "Ready to Improve Your Spoken English?";
-  const callToActionSubtitle = siteSettings.callToActionSubtitle || "Visit Elite Vertex Mairwa at Ghuthani More, Mairwa or our Siwan centre to start practical English learning.";
+  const callToActionTitle = siteSettings.callToActionTitle || "Ready to Advance Your Skills With EliteVertex?";
+  const callToActionSubtitle = siteSettings.callToActionSubtitle || "Visit EliteVertex at Ghuthani More, Mairwa or our Siwan centre to start practical, mentor-guided learning.";
 
   const [formData, setFormData] = useState({
     name: "",

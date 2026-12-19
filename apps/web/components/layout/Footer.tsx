@@ -67,10 +67,10 @@ export function Footer() {
             <Link 
               href="/" 
               className="inline-block bg-white rounded-xl px-4 py-2.5 shadow-xs border border-slate-200 dark:border-slate-700 w-fit max-w-full group transition-all"
-              aria-label="Elite Vertex Home"
+              aria-label="EliteVertex Home"
             >
               <img
-                alt="Elite Vertex Brand Logo"
+                alt="EliteVertex Logo"
                 className="h-10 sm:h-12 md:h-10 lg:h-12 xl:h-14 w-auto max-w-full object-contain object-left transition-transform duration-200 group-hover:scale-[1.02]"
                 src={settings.logoUrl || "/logo.png"}
               />
@@ -249,7 +249,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <p>© {new Date().getFullYear()} Elite Vertex Institute of Communication. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} EliteVertex — Mairwa, Siwan, Bihar. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <div className="flex items-center border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-0.5 bg-white dark:bg-slate-900/60 shadow-2xs">
               <ThemeToggle showLabel className="text-xs py-1 px-1.5 hover:bg-transparent" />

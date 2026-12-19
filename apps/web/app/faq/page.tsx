@@ -16,7 +16,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: `FAQ | ${BRAND_NAME}`,
   description:
-    "Answers to common questions about English classes, Spoken English batches, grammar training, timings, and admissions at Elite Vertex Mairwa, Siwan, Bihar.",
+    "Answers to common questions about courses, Spoken English batches, training duration, timings, and admissions at EliteVertex in Mairwa, Siwan, Bihar.",
   path: "/faq",
 });
 

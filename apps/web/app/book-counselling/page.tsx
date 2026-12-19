@@ -6,7 +6,7 @@ import { BRAND_NAME, buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo"
 export const metadata: Metadata = buildPageMetadata({
   title: `Book Free Counselling | ${BRAND_NAME}`,
   description:
-    "Book a free Spoken English level evaluation and academic counselling session at Elite Vertex Mairwa in Ghuthani More, Mairwa, Siwan, Bihar.",
+    "Schedule a free skill evaluation and academic counselling session with EliteVertex mentors in Mairwa and Siwan, Bihar to choose the right course.",
   path: "/book-counselling",
 });
 
@@ -20,7 +20,7 @@ export default function BookCounsellingPage() {
           { name: "Book Free Counselling", path: "/book-counselling" },
         ])}
       />
-      <ContactContent />
+      <ContactContent mode="counselling" />
     </>
   );
 }

@@ -24,12 +24,14 @@ export async function generateMetadata(): Promise<Metadata> {
     ogDescription: description,
     path: "/",
     keywords: [
-      "Elite Vertex Mairwa",
-      "Best English Classes in Mairwa",
-      "English Classes in Mairwa Siwan Bihar",
-      "Spoken English Classes in Mairwa",
-      "English Speaking Institute Mairwa",
-      "Elite Vertex",
+      "EliteVertex",
+      "EliteVertex Mairwa",
+      "EliteVertex Siwan",
+      "Professional courses in Mairwa",
+      "Professional courses in Siwan",
+      "Skill development courses in Siwan",
+      "Career development courses in Siwan",
+      "Professional education platform in Bihar",
     ],
   });
 }

@@ -5,7 +5,7 @@ import { BRAND_NAME, buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo"
 export const metadata: Metadata = buildPageMetadata({
   title: `Terms of Service | ${BRAND_NAME}`,
   description:
-    "Terms and conditions governing English course enrollments, batch attendance, and certificate verification at Elite Vertex Mairwa.",
+    "Terms and conditions governing course enrollments, batch attendance, and certificate verification at EliteVertex in Mairwa, Siwan, Bihar.",
   path: "/terms",
 });
 

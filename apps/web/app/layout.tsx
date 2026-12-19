@@ -49,7 +49,7 @@ export const metadata: Metadata = {
         url: canonicalUrl(DEFAULT_OG_IMAGE_PATH),
         width: 1200,
         height: 630,
-        alt: `${BRAND_NAME} — English Classes in Mairwa, Siwan, Bihar`,
+        alt: `${BRAND_NAME} — Professional Courses & Education Platform in Mairwa, Siwan, Bihar`,
       },
     ],
     locale: "en_IN",
@@ -82,7 +82,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`scroll-smooth ${inter.variable} ${plusJakartaSans.variable}`}>
       <head>
-        <meta name="google-site-verification" content="FjH0Aahah1JwDNkQDaaWNUnInECJ2dQzV7OXACHE6t0" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

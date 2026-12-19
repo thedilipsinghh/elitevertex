@@ -81,10 +81,10 @@ export function Navbar() {
 
         {/* Brand / Logo */}
         <div className="flex items-center min-w-0 shrink-0">
-          <Link href="/" className="flex items-center group" aria-label="Elite Vertex Home">
+          <Link href="/" className="flex items-center group" aria-label="EliteVertex Home">
             <div className="flex items-center dark:bg-white dark:rounded-lg dark:px-1.5 dark:py-1 sm:dark:px-2 sm:dark:py-1.5 transition-all">
               <img
-                alt="Elite Vertex Brand Logo"
+                alt="EliteVertex Logo"
                 className="h-10 min-[420px]:h-11 sm:h-12 md:h-14 lg:h-14 xl:h-16 w-auto max-w-[calc(100vw-13rem)] sm:max-w-[260px] lg:max-w-[240px] xl:max-w-[280px] object-contain object-left transition-all duration-200"
                 src={logoSrc}
               />

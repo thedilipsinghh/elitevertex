@@ -7,7 +7,7 @@ import { BRAND_NAME, buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo"
 export const metadata: Metadata = buildPageMetadata({
   title: `Verify Certificate | ${BRAND_NAME}`,
   description:
-    "Verify official English course completion certificates issued by Elite Vertex Mairwa, Siwan, Bihar using the student credential verification number.",
+    "Verify official course completion certificates issued by EliteVertex in Mairwa, Siwan, Bihar using the student credential verification number.",
   path: "/verify-certificate",
 });
 

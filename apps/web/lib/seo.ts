@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { normalizeSocialUrl } from "@/lib/social";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.elitevertex.in").replace(/\/+$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://elitevertex.in").replace(/\/+$/, "");
 export const HOMEPAGE_URL = `${SITE_URL}/`;
-export const BRAND_NAME = "Elite Vertex Mairwa";
+export const BRAND_NAME = "EliteVertex";
 export const ALTERNATE_BRAND_NAME = "Elite Vertex";
-export const OFFICIAL_LOGO_PATH = "/logo.png";
+export const OFFICIAL_LOGO_PATH = "/icon.png";
 export const DEFAULT_OG_IMAGE_PATH = "/og-image.png";
 
-export const HOMEPAGE_TITLE = "Elite Vertex | Best English Classes in Mairwa Siwan Bihar";
+export const HOMEPAGE_TITLE =
+  "EliteVertex – Professional Courses & Education Platform in Mairwa, Siwan";
 export const HOMEPAGE_DESCRIPTION =
-  "Top-rated English academy in Mairwa, Siwan, Bihar. Spoken English, grammar & communication classes for classrooms and global careers with expert mentoring.";
-export const HOMEPAGE_OG_TITLE = "Elite Vertex | Best English Classes in Mairwa Siwan Bihar";
+  "EliteVertex is a professional education platform based in Mairwa, Siwan, Bihar. Explore professional courses, expert mentorship and educational resources to build practical skills and advance your career.";
+export const HOMEPAGE_OG_TITLE = HOMEPAGE_TITLE;
 
 export const AUTHENTIC_CONTACT = {
   phoneDisplay: "+91 94045 65624",
@@ -74,10 +75,28 @@ export interface PublicCourseItem {
   id?: string;
   slug?: string;
   title?: string;
-  shortDesc?: string;
-  short_desc?: string;
-  updatedAt?: string;
-  updated_at?: string;
+  category?: string | null;
+  level?: string | null;
+  duration?: string | null;
+  shortDescription?: string | null;
+  short_description?: string | null;
+  shortDesc?: string | null;
+  short_desc?: string | null;
+  status?: string | null;
+  updatedAt?: string | null;
+  updated_at?: string | null;
+}
+
+export interface PublicMentorItem {
+  id?: string;
+  name?: string | null;
+  designation?: string | null;
+  bio?: string | null;
+  accreditation?: string | null;
+  profileImage?: string | null;
+  profile_image?: string | null;
+  isPublished?: boolean | null;
+  is_published?: boolean | null;
 }
 
 export interface PublishedPageData {
@@ -138,7 +157,7 @@ export function buildPageMetadata(options: {
           url: canonicalUrl(DEFAULT_OG_IMAGE_PATH),
           width: 1200,
           height: 630,
-          alt: `${BRAND_NAME} — English Classes in Mairwa, Siwan, Bihar`,
+          alt: `${BRAND_NAME} — Professional Courses & Education Platform in Mairwa, Siwan, Bihar`,
         },
       ],
     },
@@ -263,7 +282,7 @@ export function buildWebSiteJsonLd() {
     "@type": "WebSite",
     "@id": `${HOMEPAGE_URL}#website`,
     name: BRAND_NAME,
-    alternateName: [ALTERNATE_BRAND_NAME, "Elite Vertex Mairwa Siwan"],
+    alternateName: [ALTERNATE_BRAND_NAME],
     url: HOMEPAGE_URL,
     inLanguage: "en-IN",
     publisher: {
@@ -279,7 +298,9 @@ export function buildEducationalOrganizationJsonLd(
   settings?: PublicWebsiteSettings | null,
   campuses?: PublicCampus[]
 ) {
-  const publishedCampuses = (campuses || []).filter((c) => c.isPublished !== false);
+  const publishedCampuses = (campuses || []).filter(
+    (c) => (c.isPublished ?? true) !== false
+  );
   const mairwaCampus = publishedCampuses.find((c) =>
     `${c.city || ""} ${c.name || ""} ${c.address || ""}`.toLowerCase().includes("mairwa")
   );
@@ -297,22 +318,34 @@ export function buildEducationalOrganizationJsonLd(
   ];
 
   const sameAs = collectVerifiedSocialUrls(settings);
+  const telephone = formatSchemaPhone(settings?.phone || settings?.whatsapp);
+  const email = settings?.email?.trim() || AUTHENTIC_CONTACT.email;
 
   return {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
     "@id": `${HOMEPAGE_URL}#organization`,
     name: BRAND_NAME,
-    alternateName: ALTERNATE_BRAND_NAME,
+    alternateName: [ALTERNATE_BRAND_NAME],
     url: HOMEPAGE_URL,
     logo: {
       "@type": "ImageObject",
       url: canonicalUrl(OFFICIAL_LOGO_PATH),
+      width: 512,
+      height: 512,
     },
     image: canonicalUrl(DEFAULT_OG_IMAGE_PATH),
     description: HOMEPAGE_DESCRIPTION,
-    telephone: formatSchemaPhone(settings?.phone || settings?.whatsapp),
-    email: settings?.email?.trim() || AUTHENTIC_CONTACT.email,
+    telephone,
+    email,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone,
+      email,
+      contactType: "admissions",
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi"],
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress,
@@ -322,6 +355,88 @@ export function buildEducationalOrganizationJsonLd(
     },
     areaServed,
     ...(sameAs.length > 0 ? { sameAs } : {}),
+  };
+}
+
+/**
+ * Generates an ItemList of Course structured data using active database courses.
+ */
+export function buildCoursesItemListJsonLd(courses: PublicCourseItem[]) {
+  const validCourses = (courses || []).filter(
+    (course) =>
+      course.title?.trim() && (course.status ? course.status === "active" : true)
+  );
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${BRAND_NAME} Courses`,
+    url: canonicalUrl("/courses"),
+    numberOfItems: validCourses.length,
+    itemListElement: validCourses.map((course, idx) => {
+      const description =
+        course.shortDescription?.trim() ||
+        course.short_description?.trim() ||
+        course.shortDesc?.trim() ||
+        course.short_desc?.trim() ||
+        `${course.title?.trim()} program offered by ${BRAND_NAME} in Mairwa, Siwan, Bihar.`;
+      const anchor = course.slug?.trim() ? `#${course.slug.trim()}` : "";
+
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Course",
+          name: course.title!.trim(),
+          description,
+          url: canonicalUrl(`/courses${anchor}`),
+          ...(course.level?.trim() ? { educationalLevel: course.level.trim() } : {}),
+          provider: {
+            "@type": "EducationalOrganization",
+            "@id": `${HOMEPAGE_URL}#organization`,
+            name: BRAND_NAME,
+            sameAs: HOMEPAGE_URL,
+          },
+        },
+      };
+    }),
+  };
+}
+
+/**
+ * Generates an ItemList of Person structured data using published database mentors.
+ */
+export function buildMentorsJsonLd(mentors: PublicMentorItem[]) {
+  const validMentors = (mentors || []).filter(
+    (mentor) =>
+      mentor.name?.trim() && (mentor.isPublished ?? mentor.is_published ?? true) !== false
+  );
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${BRAND_NAME} Mentors`,
+    url: canonicalUrl("/about#mentors"),
+    numberOfItems: validMentors.length,
+    itemListElement: validMentors.map((mentor, idx) => {
+      const image = mentor.profileImage?.trim() || mentor.profile_image?.trim();
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Person",
+          name: mentor.name!.trim(),
+          ...(mentor.designation?.trim() ? { jobTitle: mentor.designation.trim() } : {}),
+          ...(mentor.bio?.trim() ? { description: mentor.bio.trim() } : {}),
+          ...(image ? { image } : {}),
+          worksFor: {
+            "@type": "EducationalOrganization",
+            "@id": `${HOMEPAGE_URL}#organization`,
+            name: BRAND_NAME,
+          },
+        },
+      };
+    }),
   };
 }
 
@@ -356,27 +471,27 @@ export function buildFaqJsonLd(items: Array<{ question: string; answer: string }
 
 export const MAIRWA_HOMEPAGE_FAQS: Array<{ question: string; answer: string }> = [
   {
-    question: "Where is Elite Vertex Mairwa located?",
+    question: "Where is EliteVertex located?",
     answer:
-      "Elite Vertex Mairwa conducts offline English classes at Apex Tower, Ghuthani More, Railway Station Road, Mairwa, Siwan, Bihar, with another centre at Shastri Nagar Registry Kachari, Near Gandhi Maidan in Siwan.",
+      "EliteVertex operates in Mairwa at Apex Tower, Ghuthani More, Railway Station Road, Mairwa, Siwan, Bihar, with another centre at Shastri Nagar Registry Kachari, Near Gandhi Maidan in Siwan.",
   },
   {
-    question: "Can beginners join English classes in Mairwa without prior speaking practice?",
+    question: "Can beginners join courses at EliteVertex in Mairwa without prior speaking practice?",
     answer:
-      "Yes. Basic English classes at Elite Vertex Mairwa start with sentence formation, everyday vocabulary, listening comprehension, and simple spoken exercises designed for Hindi-medium and first-time English learners.",
+      "Yes. Foundational programs at EliteVertex start with sentence formation, everyday vocabulary, listening comprehension, and simple spoken exercises designed for Hindi-medium and first-time English learners.",
   },
   {
-    question: "Does Elite Vertex Mairwa teach both Spoken English and English Grammar?",
+    question: "Does EliteVertex teach both Spoken English and English Grammar?",
     answer:
       "Yes. Classes combine practical English grammar rules with daily conversation practice so students understand why sentences are structured a certain way and use them naturally while speaking.",
   },
   {
-    question: "How does practical English speaking training improve confidence?",
+    question: "How does practical communication training improve confidence?",
     answer:
-      "Students practice guided dialogue, pronunciation feedback, group discussions, and stage presentations in small cohorts so speaking English feels comfortable in classrooms, interviews, and daily life.",
+      "Students practice guided dialogue, pronunciation feedback, group discussions, and stage presentations in small cohorts so speaking feels comfortable in classrooms, interviews, and daily life.",
   },
   {
-    question: "How can students contact Elite Vertex Mairwa for counselling or batch details?",
+    question: "How can students contact EliteVertex for counselling or batch details?",
     answer:
       "Students and parents in Mairwa and across Siwan district can visit the Ghuthani More centre, call +91 94045 65624, write to info@elitevertax.com, or book a counselling session on our Contact page.",
   },

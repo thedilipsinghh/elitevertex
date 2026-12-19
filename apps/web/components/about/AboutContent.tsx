@@ -234,7 +234,7 @@ export function AboutContent() {
                   ) : (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
-                      alt="Elite Vertex Mairwa Spoken English and communication workshop"
+                      alt="EliteVertex Spoken English and communication workshop in Mairwa, Siwan"
                       loading="lazy"
                       className="w-full aspect-[4/3] object-cover rounded-xl"
                       src={aboutData.paradigmImage || "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=80"}
@@ -249,7 +249,7 @@ export function AboutContent() {
       </section>
 
       {/* 5. FACULTY & LEADERSHIP SECTION */}
-      <section className="py-16 lg:py-24 bg-background overflow-hidden">
+      <section id="mentors" className="py-16 lg:py-24 bg-background overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <ScrollReveal direction="up">
             <div className="max-w-2xl mb-12">

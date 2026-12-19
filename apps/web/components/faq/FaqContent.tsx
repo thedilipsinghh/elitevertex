@@ -75,12 +75,12 @@ const faqData = [
         You can arrange a complimentary consultation through three simple channels:
         <ol className="mt-space-2xs space-y-1.5 list-decimal pl-5 text-on-surface-variant">
           <li>Select a dedicated 25-minute slot via our online booking engine on this portal.</li>
-          <li>Directly visit our flagship campuses in Bengaluru (M.G. Road) or New Delhi (Connaught Place) between 09:00 AM and 07:00 PM.</li>
-          <li>Call our Admissions Registry directly at <span className="text-on-surface font-semibold">+91 (80) 4920-8800</span>.</li>
+          <li>Directly visit our centres in Mairwa (Apex Tower, Ghuthani More) or Siwan (Shastri Nagar Registry Kachari).</li>
+          <li>Call our Admissions Desk directly at <span className="text-on-surface font-semibold">+91 94045 65624</span>.</li>
         </ol>
       </>
     ),
-    rawText: "You can arrange a complimentary consultation through three simple channels: Select a dedicated 25-minute slot via our online booking engine on this portal. Directly visit our flagship campuses in Bengaluru (M.G. Road) or New Delhi (Connaught Place) between 09:00 AM and 07:00 PM. Call our Admissions Registry directly at +91 (80) 4920-8800."
+    rawText: "You can arrange a complimentary consultation through three simple channels: Select a dedicated 25-minute slot via our online booking engine on this portal. Directly visit our centres in Mairwa (Apex Tower, Ghuthani More) or Siwan (Shastri Nagar Registry Kachari). Call our Admissions Desk directly at +91 94045 65624."
   },
   {
     id: "07",
@@ -223,7 +223,7 @@ const { data: faqResponse, isLoading, error } = useGetFaqsQuery({});
             <div className="hidden lg:flex flex-col gap-space-2xs px-space-xs">
               <span className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Live Batch Index</span>
               <p className="font-body-sm text-body-sm text-on-surface-variant">
-                Spring cohorts run concurrently across Bengaluru, New Delhi, and live virtual studios. Max cohort size remains locked at 12 students.
+                Cohorts run at our Mairwa and Siwan centres in Bihar with small batch sizes for focused mentoring and speaking practice.
               </p>
             </div>
           </aside>

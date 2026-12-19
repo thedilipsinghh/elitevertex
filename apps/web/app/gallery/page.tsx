@@ -6,7 +6,7 @@ import { BRAND_NAME, buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo"
 export const metadata: Metadata = buildPageMetadata({
   title: `Gallery | ${BRAND_NAME}`,
   description:
-    "View classrooms, spoken English practice sessions, stage presentations, and student activities at Elite Vertex Mairwa in Siwan, Bihar.",
+    "View classrooms, interactive workshops, stage presentations, and student milestones at EliteVertex in Mairwa and Siwan, Bihar.",
   path: "/gallery",
 });
 

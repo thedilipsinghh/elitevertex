@@ -92,7 +92,7 @@ function HeroSection({ content }: RenderProps) {
             <ScrollReveal direction="scale" delay={150}>
               <div className="relative overflow-hidden rounded-2xl bg-surface-container border border-outline-variant shadow-md hover:shadow-xl transition-all duration-500 aspect-[16/10] sm:aspect-[16/11] img-zoom-parent hover-lift">
                 <img
-                  alt={str(content.imageAlt, "Students practicing Spoken English and communication skills at Elite Vertex Mairwa")}
+                  alt={str(content.imageAlt, "Students practicing Spoken English and communication skills at EliteVertex in Mairwa, Siwan")}
                   className="w-full h-full object-cover"
                   loading="eager"
                   fetchPriority="high"
@@ -121,7 +121,7 @@ function PillarsSection({ content }: RenderProps) {
   return (
     <section className="w-full bg-surface-container-lowest py-8 sm:py-12 border-t border-outline-variant">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="sr-only">Core Pillars of English Learning at Elite Vertex Mairwa</h2>
+        <h2 className="sr-only">Core Pillars of Learning at EliteVertex</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
           {pillars.map((p, i) => (
             <ScrollReveal key={i} direction="up" delay={i * 80} className="h-full">
@@ -150,7 +150,7 @@ function AboutPreviewSection({ content }: RenderProps) {
             <ScrollReveal direction="scale" delay={80}>
               <div className="rounded-2xl overflow-hidden bg-surface-container border border-outline-variant aspect-[5/4] lg:aspect-square img-zoom-parent hover-lift shadow-md">
                 <img
-                  alt={str(content.imageAlt, "Instructor guiding Spoken English practice at Elite Vertex Mairwa")}
+                  alt={str(content.imageAlt, "Instructor guiding Spoken English practice at EliteVertex in Mairwa, Siwan")}
                   className="w-full h-full object-cover"
                   loading="lazy"
                   src={str(content.image, DEFAULT_ABOUT_IMAGE)}
@@ -243,7 +243,7 @@ function CoursesPreviewSection({ content }: RenderProps) {
   const items = arr<{ title?: string; description?: string; meta?: string; image?: string; url?: string; badge?: string }>(content.items);
   const courses = items.length ? items : DEFAULT_COURSES;
   return (
-    <section className="w-full bg-surface-container-low py-12 sm:py-16 lg:py-20 border-t border-outline-variant transition-colors">
+    <section id="courses" className="w-full bg-surface-container-low py-12 sm:py-16 lg:py-20 border-t border-outline-variant transition-colors">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal direction="up">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
@@ -368,7 +368,7 @@ function TestimonialsSection({ content }: RenderProps) {
   }, [list]);
 
   return (
-    <section className="w-full bg-surface-container-low py-12 sm:py-16 lg:py-20 border-t border-outline-variant overflow-hidden transition-colors">
+    <section id="testimonials" className="w-full bg-surface-container-low py-12 sm:py-16 lg:py-20 border-t border-outline-variant overflow-hidden transition-colors">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center mb-8 sm:mb-10">
         <div className="inline-flex items-center gap-2 bg-amber-50 dark:bg-amber-400/10 text-amber-800 dark:text-amber-400 border border-amber-300 dark:border-amber-400/30 px-4 py-1.5 rounded-full font-label-md text-label-md font-bold uppercase tracking-wider mb-4 shadow-sm">
           <span className="material-symbols-outlined text-[16px]">favorite</span>
@@ -641,7 +641,7 @@ function CertificateFaqSection({ content }: RenderProps) {
   const faqsList = response?.data || [];
 
   return (
-    <section className="w-full bg-surface-container-low py-12 sm:py-16 lg:py-20 border-t border-outline-variant transition-colors">
+    <section id="faq" className="w-full bg-surface-container-low py-12 sm:py-16 lg:py-20 border-t border-outline-variant transition-colors">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="sr-only">Certificate Verification, Speech Assessment &amp; Frequently Asked Questions</h2>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
